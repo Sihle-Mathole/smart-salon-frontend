@@ -1,0 +1,96 @@
+.dialog-content.walk-in-service-dialog {
+  width: min(520px, calc(100vw - 22px));
+}
+
+.walk-in-service-form,
+.walk-in-service-fields,
+.walk-in-client-fields {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.walk-in-service-fields,
+.walk-in-times {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.walk-in-client-fields {
+  border-inline-start: 1px solid var(--line);
+  padding-inline-start: 14px;
+}
+
+.walk-in-service-form :is(select, input:not([type=radio]):not([type=checkbox]), .button),
+.walk-in-consent {
+  min-height: 44px;
+}
+
+.walk-in-client-picker small {
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 521px) {
+  .walk-in-client-picker small {
+    display: none;
+  }
+}
+
+.walk-in-times legend {
+  padding: 0;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.walk-in-times legend span {
+  margin-inline-start: 5px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.walk-in-time-list {
+  margin-top: 8px;
+  border-block: 1px solid var(--line);
+}
+
+.walk-in-time-list label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+.walk-in-time-list label + label {
+  border-block-start: 1px solid var(--line);
+}
+
+.walk-in-time-list label:has(:checked) {
+  background: var(--ground);
+  color: var(--green-dark);
+}
+
+.walk-in-time-list label span {
+  overflow-wrap: anywhere;
+}
+
+.walk-in-time-list label strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.walk-in-times > .form-hint {
+  margin-top: 8px;
+}
+
+.walk-in-service-form .form-actions {
+  padding-top: 0;
+}
+
+.walk-in-booked {
+  margin-bottom: 14px;
+}

@@ -197,7 +197,9 @@ The frontmatter gives desktop reference roles. Large display type belongs to the
 
 The desktop workspace starts beside a fixed rail (236px) with a business header (76px) and page gutters (38px). Main page padding is (35px 38px 28px). Metrics use four equal columns with (16px) gaps; chart and supporting panels use an asymmetric grid. Tables retain horizontal scrolling when their content needs it.
 
-At viewport widths up to (1250px), the rail narrows to (215px); up to (1000px), it narrows to (195px), metrics use two columns and the central dashboard stacks. At up to (760px), navigation becomes a drawer (245px), the header is (64px), page gutters are (18px), and booking becomes one column with a compact summary above the form. At up to (430px), staff cards and form grids become single columns and time slots use three columns. At widths from (1600px), the workspace gains (54px) gutters and a content cap (1700px).
+At viewport widths up to (1250px), the rail narrows to (215px); up to (1000px), it narrows to (195px), metrics use two columns and the central dashboard stacks. At up to (760px), navigation becomes a modal drawer (up to 300px, leaving at least 32px outside), the header is (64px), page gutters are (18px), and booking becomes one column with a compact summary above the form. The final booking step retains date, time and specialist in both public and front-desk flows. At up to (430px), staff cards and form grids become single columns and time slots use three columns. At widths from (1600px), the workspace gains (54px) gutters and a content cap (1700px).
+
+On phones, `.responsive-table` presents each row as a labelled record with two detail columns and an in-view primary action. Keep the table/header/cell roles and `data-label` values aligned with role-dependent columns. The week calendar and category tabs retain native horizontal scrolling within their containers. Settings uses section links and displays five history records initially, with explicit controls to reveal more.
 
 Public content uses a wider header/footer cap (1280px) and a main content cap (1170px). Reuse observed spacing values instead of forcing this interface into a new uniform scale.
 
@@ -217,6 +219,8 @@ Panels use gently rounded corners, controls use tighter corners, and badges rema
 
 Confident, compact controls. Primary, secondary, ghost and destructive variants share the button radius, a minimum height (42px), centered contents and an icon gap (9px). Small controls use a minimum height (34px) and padding (7px 12px). Hover changes colour over (.18s); primary hover adds a faint shadow. Disabled buttons reduce opacity (.55). Keyboard focus uses a visible outline (3px) with an offset (3px).
 
+At phone widths, primary/small/icon buttons, segments and time slots have a minimum height of 44px; icon buttons are 44px wide. Keep small visual icons inside the larger interactive area.
+
 ### Cards / Containers
 
 Quiet working surfaces. Panels use the white surface, panel radius and fine leaf border. Heading padding is (23px 23px 16px), tightening on phones. Metric cards use padding (20px 21px); a tinted metric highlights a related figure without adding elevation.
@@ -225,9 +229,13 @@ Quiet working surfaces. Panels use the white surface, panel radius and fine leaf
 
 White, outlined fields with the field radius and minimum height (41px). Labels sit above controls with a (6px) field gap. Placeholders use the documented darker neutral. Focus adds a sage outline (2px), offset (1px), and a darker field border. Errors appear as labelled text below the associated field; hints and errors are linked through accessible descriptions.
 
+Phone form controls use 16px text and a 44px minimum height. Time editors use labelled pairs; at widths up to 1000px, the day label sits above two equal-width controls. Staff shifts and breaks form separate pairs. Never shrink native time inputs to fit a single compressed row.
+
 ### Navigation
 
-The forest rail uses compact text with line icons and a pale sage active item. Hover lightens the item background. On phones the rail slides in over a scrim and exposes a close control; menu and close buttons have accessible names. The drawer transition is (.22s ease).
+On desktop, the header menu button toggles the expanded rail into a 76px icon rail and grows the workspace into the freed space. Store the user's choice in local browser storage, with an expanded fallback if storage is unavailable. The collapsed rail keeps accessible link names, native hover titles, current-page highlighting, booking/settings links and a sign-out icon. Navigation controls remain at least 44px high. At 760px and below, always use the full modal drawer; preserve the desktop preference when crossing the breakpoint.
+
+The forest rail uses compact text with line icons and a pale sage active item. Hover lightens the item background. On phones Radix Dialog supplies a modal drawer over a scrim, with focus containment, Escape/outside dismissal, focus restoration and expanded-state semantics. Closed mobile navigation is unmounted. Desktop navigation remains an aside. Honour reduced motion for drawer transitions.
 
 ### Status badges
 

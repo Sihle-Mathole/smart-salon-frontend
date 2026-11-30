@@ -1,0 +1,89 @@
+.waiting-empty {
+  margin: 0;
+  padding: 16px 23px 22px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.waiting-visit-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.waiting-visit-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  padding: 16px 23px;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.waiting-visit-actions, .visit-progress-times {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.waiting-visit-list p, .visit-progress-times {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.waiting-visit-list time, .visit-progress-times time, .waiting-visit-actions .badge {
+  font-variant-numeric: tabular-nums;
+}
+
+.visit-progress {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 14px 0;
+  border-block: 1px solid var(--line);
+}
+
+.visit-progress h3 {
+  font-weight: 600;
+}
+
+.visit-progress-times div {
+  display: flex;
+  gap: 6px;
+}
+
+.visit-progress-times dd {
+  margin: 0;
+  color: var(--green-dark);
+}
+
+.waiting-appointments .button, .visit-progress .button {
+  min-height: 44px;
+}
+
+.waiting-appointments :focus-visible, .visit-progress :focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .waiting-empty, .waiting-visit-list li {
+    padding-inline: 18px;
+  }
+}
+
+@media (max-width: 430px) {
+  .appointment-completing:has(.visit-progress) .detail-client {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .appointment-completing:has(.visit-progress) .detail-client > .badge {
+    grid-column: 2;
+    justify-self: start;
+  }
+}

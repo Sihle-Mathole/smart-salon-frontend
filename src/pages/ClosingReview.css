@@ -1,0 +1,125 @@
+.closing-review {
+  container-type: inline-size;
+  max-width: 920px;
+}
+
+.closing-review > .button {
+  margin-bottom: 12px;
+}
+
+.closing-review h1:focus {
+  outline: none;
+}
+
+.closing-review .button {
+  min-height: 44px;
+}
+
+.closing-review a:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.closing-review .error-state {
+  margin-bottom: 16px;
+}
+
+.closing-task-list > section {
+  padding: 22px 24px;
+}
+
+.closing-task-list > section + section {
+  border-top: 1px solid var(--line);
+}
+
+.closing-task-heading,
+.closing-cash-up,
+.closing-entries li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.closing-task-heading h2 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.closing-task-status,
+.closing-entry-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.closing-task-status {
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.closing-task-note,
+.closing-entries p,
+.closing-cash-up p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.closing-task-note {
+  margin-top: 8px;
+}
+
+.closing-task-note .text-link {
+  display: inline;
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.closing-entries {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.closing-entries li {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.closing-entries li:last-child {
+  padding-bottom: 0;
+}
+
+.closing-entry-actions > strong,
+.closing-task-status {
+  font-variant-numeric: tabular-nums;
+}
+
+.closing-cash-up {
+  margin-top: 8px;
+}
+
+.closing-cash-up p {
+  margin: 0;
+}
+
+@container (max-width: 480px) {
+  .closing-task-list > section {
+    padding: 18px 16px;
+  }
+
+  .closing-task-heading,
+  .closing-entries li,
+  .closing-cash-up {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

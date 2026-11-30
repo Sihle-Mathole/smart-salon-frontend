@@ -1,0 +1,21 @@
+.appointment-preparation {
+  padding-block: 14px;
+  margin-bottom: 20px;
+  border-block: 1px solid var(--line);
+  text-align: left;
+}
+
+.appointment-preparation h3 {
+  color: var(--green-dark);
+  font-family: Manrope, sans-serif;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.appointment-preparation p {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

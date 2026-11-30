@@ -1,0 +1,259 @@
+.time-off-workspace :focus-visible,
+.time-off-workspace :is(input, textarea):focus {
+  outline-color: var(--green);
+}
+
+.time-off-workspace .time-off-notice:focus {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+
+.time-off-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 18px;
+}
+
+.time-off-panel {
+  padding: 20px 24px;
+  min-inline-size: 0;
+}
+
+.time-off-panel h2 {
+  margin: 0 0 14px;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.time-off-panel h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.time-off-panel p {
+  margin: 0;
+}
+
+.time-off-panel .form-stack {
+  padding: 0;
+}
+
+.time-off-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+  gap: 10px 14px;
+}
+
+.time-off-workspace :is(input, textarea, .button, summary) {
+  min-height: 44px;
+}
+
+.time-off-workspace :is(input, textarea) {
+  width: 100%;
+  min-width: 0;
+}
+
+.time-off-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.time-off-notice {
+  margin: 0 0 16px;
+}
+
+.time-off-panel .time-off-notice {
+  margin-bottom: 12px;
+}
+
+.time-off-request-list,
+.time-off-impact-days ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.time-off-request {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  min-width: 0;
+  padding-block: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.time-off-request-heading,
+.time-off-review-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  width: 100%;
+}
+
+.time-off-request-heading {
+  justify-content: space-between;
+}
+
+.time-off-request-heading strong,
+.time-off-note,
+.time-off-impact-days li {
+  overflow-wrap: anywhere;
+}
+
+.time-off-range,
+.time-off-impact-days li span:last-child {
+  font-variant-numeric: tabular-nums;
+}
+
+.time-off-request small,
+.time-off-range {
+  color: var(--muted);
+}
+
+.time-off-note {
+  white-space: pre-wrap;
+}
+
+.time-off-status {
+  flex: none;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: var(--ground);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.time-off-status[data-status="Pending"] {
+  background: #fbf2dc;
+  color: #84601e;
+}
+
+.time-off-status[data-status="Approved"] {
+  background: #eaf2e6;
+  color: #46663d;
+}
+
+.time-off-review {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.time-off-review-heading {
+  justify-content: space-between;
+}
+
+.time-off-review .shift-adjustment-conflicts .form-hint {
+  color: var(--muted);
+}
+
+.time-off-review .shift-adjustment-conflicts a strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.time-off-review .affected-appointment-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding-block: 4px 8px;
+}
+
+.time-off-review .affected-appointment-row a {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.time-off-cover-options,
+.time-off-cover-options-form {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.time-off-cover-options {
+  margin-bottom: 8px;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--ground);
+}
+
+.time-off-cover-options:focus {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.time-off-cover-controls {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.time-off-cover-controls .field {
+  flex: 0 1 260px;
+  min-width: 0;
+  margin: 0;
+}
+
+.time-off-cover-controls select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+}
+
+.time-off-impact {
+  display: grid;
+  gap: 6px;
+  margin-block: 6px;
+}
+
+.time-off-impact-days {
+  display: grid;
+  gap: 10px;
+  max-width: 560px;
+}
+
+.time-off-impact-days > div {
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.time-off-impact-days li {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  padding-block: 3px;
+}
+
+.time-off-impact-days li span:last-child {
+  color: #84601e;
+}
+
+.time-off-history > summary {
+  padding-block: 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+@media (max-width: 940px) {
+  .time-off-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .time-off-panel {
+    padding-inline: 16px;
+  }
+}

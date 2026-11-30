@@ -1,4 +1,4 @@
-import { cloneElement, forwardRef, isValidElement, useId, type ButtonHTMLAttributes, type ReactNode } from 'react'
+import { cloneElement, forwardRef, isValidElement, useId, type ButtonHTMLAttributes, type ReactElement, type ReactNode } from 'react'
 import * as DialogPrimitive from '@radix-ui/react-dialog'
 import { Slot } from '@radix-ui/react-slot'
 import { cva, type VariantProps } from 'class-variance-authority'
@@ -22,11 +22,14 @@ export function Field({ label, error, children, hint, htmlFor }: { label: string
   return <div className="field"><label htmlFor={id}>{label}</label>{control}{hint && <small id={`${id}-hint`}>{hint}</small>}{error && <small id={`${id}-error`} className="field-error" role="alert">{error}</small>}</div>
 }
 export function PageHeading({ title, description, action }: { title: string; description: string; action?: ReactNode }) { return <div className="page-heading"><div><h1>{title}</h1><p>{description}</p></div>{action && <div className="heading-actions">{action}</div>}</div> }
-export function Modal({ title, description, children, open, onOpenChange }: { title: string; description?: string; children: ReactNode; open: boolean; onOpenChange: (open: boolean) => void }) {
-  return <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}><DialogPrimitive.Portal><DialogPrimitive.Overlay className="dialog-overlay" /><DialogPrimitive.Content className="dialog-content"><div className="dialog-header"><DialogPrimitive.Title>{title}</DialogPrimitive.Title>{description && <DialogPrimitive.Description>{description}</DialogPrimitive.Description>}<DialogPrimitive.Close asChild><Button variant="ghost" size="icon" aria-label="Close dialog"><X size={20}/></Button></DialogPrimitive.Close></div><div className="dialog-body">{children}</div></DialogPrimitive.Content></DialogPrimitive.Portal></DialogPrimitive.Root>
+export function Modal({ title, description, children, open, onOpenChange, onCloseAutoFocus, trigger, className }: { title: string; description?: string; children: ReactNode; open: boolean; onOpenChange: (open: boolean) => void; onCloseAutoFocus?: (event: Event) => void; trigger?: ReactElement; className?: string }) {
+  return <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
+    {trigger && <DialogPrimitive.Trigger asChild>{trigger}</DialogPrimitive.Trigger>}
+    <DialogPrimitive.Portal><DialogPrimitive.Overlay className="dialog-overlay" /><DialogPrimitive.Content className={cn('dialog-content', className)} onCloseAutoFocus={onCloseAutoFocus}><div className="dialog-header"><DialogPrimitive.Title>{title}</DialogPrimitive.Title>{description && <DialogPrimitive.Description>{description}</DialogPrimitive.Description>}<DialogPrimitive.Close asChild><Button variant="ghost" size="icon" aria-label="Close dialog"><X size={20}/></Button></DialogPrimitive.Close></div><div className="dialog-body">{children}</div></DialogPrimitive.Content></DialogPrimitive.Portal>
+  </DialogPrimitive.Root>
 }
 export function Loading({ label = 'Getting things ready…' }: { label?: string }) { return <div className="loading" role="status"><LoaderCircle className="spin" size={23}/><p>{label}</p></div> }
-export function ErrorState({ error, retry }: { error: Error | null; retry?: () => void }) { return <div className="error-state" role="alert"><AlertCircle size={21}/><div><strong>{error?.message ?? 'Something went wrong.'}</strong>{retry && <Button variant="secondary" size="sm" onClick={retry}>Try again</Button>}</div></div> }
+export function ErrorState({ error, retry, retryLabel = 'Try again' }: { error: Error | null; retry?: () => void; retryLabel?: string }) { return <div className="error-state" role="alert"><AlertCircle size={21}/><div><strong>{error?.message ?? 'Something went wrong.'}</strong>{retry && <Button variant="secondary" size="sm" onClick={retry}>{retryLabel}</Button>}</div></div> }
 export function Empty({ title, description, action }: { title: string; description: string; action?: ReactNode }) { return <div className="empty"><CalendarDays size={30} strokeWidth={1.5}/><h2>{title}</h2><p>{description}</p>{action}</div> }
 export function Badge({ status }: { status: Status | string }) { return <span className={`badge status-${status.toLowerCase()}`}><span/>{status === 'NoShow' ? 'No-show' : status}</span> }
 export function FormActions({ pending, label = 'Save changes' }: { pending: boolean; label?: string }) { return <div className="form-actions"><Button type="submit" disabled={pending}>{pending ? <LoaderCircle size={16} className="spin"/> : null}{pending ? 'Saving…' : label}{!pending && <ArrowRight size={16}/>}</Button></div> }

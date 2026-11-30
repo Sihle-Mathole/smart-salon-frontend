@@ -6,5 +6,8 @@ export const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/
 export const shiftDate = (date: string, days: number) => format(addDays(parseISO(date), days), 'yyyy-MM-dd')
 export const initials = (name: string) => name.split(' ').slice(0, 2).map(n => n[0]).join('')
 export const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+export function describeSalonHours(hours?: { open: string | null; close: string | null }) {
+  return hours?.open && hours.close ? `${hours.open.slice(0, 5)}–${hours.close.slice(0, 5)}` : 'Closed'
+}
 export const dateKey = (value: string) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Johannesburg', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(value))
 export const localInputToUtc = (value: string) => new Date(value + ':00+02:00').toISOString()

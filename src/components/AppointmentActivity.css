@@ -1,0 +1,103 @@
+.appointment-activity {
+  min-width: 0;
+}
+
+.appointment-activity .appointment-activity-toggle {
+  min-height: 44px;
+  color: var(--green);
+}
+
+.appointment-activity-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.appointment-activity :focus-visible {
+  outline-color: var(--green);
+}
+
+.appointment-activity-content {
+  padding-block: 12px;
+  margin-bottom: 8px;
+  border-block: 1px solid var(--line);
+}
+
+.appointment-activity-content ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.appointment-activity-entry {
+  padding-block: 12px;
+  overflow-wrap: anywhere;
+}
+
+.appointment-activity-entry + .appointment-activity-entry {
+  border-top: 1px solid var(--line);
+}
+
+.appointment-activity-entry:first-child {
+  padding-top: 0;
+}
+
+.appointment-activity-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.appointment-activity-clock {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.appointment-activity-slot-time {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+}
+
+.appointment-activity-change {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 10px 0 0;
+}
+
+.appointment-activity-change > div {
+  padding: 10px 12px;
+  background: var(--ground);
+}
+
+.appointment-activity-change dt {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--green);
+}
+
+.appointment-activity-change dd,
+.appointment-activity-slot {
+  display: grid;
+  gap: 2px;
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.appointment-activity-empty {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.appointment-activity-content .button {
+  min-height: 44px;
+}
+
+@media (max-width: 430px) {
+  .appointment-activity-change { grid-template-columns: minmax(0, 1fr); }
+  .appointment-activity-change .appointment-activity-slot-time { flex-direction: column; }
+}

@@ -3,6 +3,9 @@ dist/
 coverage/
 playwright-report/
 test-results/
+# Generated browser captures.
+/docs/screenshots/
+/.impeccable/review/
 .vite/
 .local/
 .env

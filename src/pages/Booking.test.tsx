@@ -11,6 +11,7 @@ const start = shiftDate(today(), 1) + 'T07:00:00Z'
 function mockServer(mode: 'success' | 'conflict' | 'empty' | 'error' = 'success') {
   const fetcher = vi.fn(async (url: string | URL | Request, options?: RequestInit) => {
     const path = String(url)
+    if (path.includes('/next-available-dates?')) return new Response(JSON.stringify({ through: shiftDate(today(), 7), dates: [] }))
     if (path.endsWith('/bookings') && options?.method === 'POST') return new Response(JSON.stringify(mode === 'conflict' ? { title: 'That time is no longer available. Please choose another slot.' } : { reference: 'SS-TEST123', salonName: 'Test Salon', staffName: 'Test Stylist', serviceName: 'Wash & style', start, price: 250 }), { status: mode === 'conflict' ? 409 : 200 })
     if (path.includes('/availability')) return new Response(JSON.stringify(mode === 'error' ? { title: 'Unable to load availability.' } : mode === 'empty' ? [] : [{ start, staffId: 'staff-1', staffName: 'Test Stylist' }]), { status: mode === 'error' ? 503 : 200 })
     return new Response(JSON.stringify(salon), { status: 200 })
@@ -38,11 +39,12 @@ describe('public appointment booking', () => {
     const fetcher = mockServer(), onBooked = mount(), user = await chooseTime()
     await user.type(screen.getByLabelText('Full name'), 'Fictional Client')
     await user.type(screen.getByLabelText('Mobile number'), '082 123 4567')
-    await user.click(screen.getByRole('checkbox'))
+    expect(screen.getByRole('checkbox', { name: /Email me one thank-you/ })).not.toBeChecked()
+    await user.click(screen.getByRole('checkbox', { name: /I agree that/ }))
     await user.click(screen.getByRole('button', { name: /Request appointment/ }))
     await waitFor(() => expect(onBooked).toHaveBeenCalledWith(expect.objectContaining({ reference: 'SS-TEST123' })))
     const request = fetcher.mock.calls.find(([path]) => String(path).endsWith('/bookings'))!
-    expect(JSON.parse(request[1]!.body as string)).toEqual(expect.objectContaining({ serviceId: 'service-1', staffId: null, start, mobile: '0821234567', consent: true }))
+    expect(JSON.parse(request[1]!.body as string)).toEqual(expect.objectContaining({ serviceId: 'service-1', staffId: null, start, mobile: '0821234567', consent: true, followUpConsent: false }))
   })
   it('does not submit details without consent or a valid SA mobile', async () => {
     const fetcher = mockServer(); mount(); const user = await chooseTime()
@@ -57,7 +59,7 @@ describe('public appointment booking', () => {
     mockServer('conflict'); const onBooked = mount(), user = await chooseTime()
     await user.type(screen.getByLabelText('Full name'), 'Fictional Client')
     await user.type(screen.getByLabelText('Mobile number'), '0821234567')
-    await user.click(screen.getByRole('checkbox'))
+    await user.click(screen.getByRole('checkbox', { name: /I agree that/ }))
     await user.click(screen.getByRole('button', { name: /Request appointment/ }))
     expect(await screen.findByText(/That time is no longer available/)).toBeVisible()
     expect(screen.getByRole('heading', { name: 'Make time for yourself.' })).toBeVisible()
@@ -69,7 +71,23 @@ describe('public appointment booking', () => {
     await user.click(await screen.findByRole('button', { name: /Wash & style/ }))
     await user.click(screen.getByRole('button', { name: /Find a time/ }))
     expect(await screen.findByText('A full diary on this day')).toBeVisible()
+    expect(await screen.findByText(/No openings through/)).toBeVisible()
     expect(screen.getByRole('button', { name: /Your details/ })).toBeDisabled()
+  })
+  it('requires email for a separate follow-up opt-in and submits the explicit choice', async () => {
+    const fetcher = mockServer(), onBooked = mount(), user = await chooseTime()
+    await user.type(screen.getByLabelText('Full name'), 'Fictional Client')
+    await user.type(screen.getByLabelText('Mobile number'), '0821234567')
+    await user.click(screen.getByRole('checkbox', { name: /I agree that/ }))
+    await user.click(screen.getByRole('checkbox', { name: /Email me one thank-you/ }))
+    await user.click(screen.getByRole('button', { name: /Request appointment/ }))
+    expect(await screen.findByText('Add an email address to receive your feedback email.')).toBeVisible()
+    expect(fetcher.mock.calls.some(([path]) => String(path).endsWith('/bookings'))).toBe(false)
+    await user.type(screen.getByLabelText('Email address (optional)'), 'fictional@feedback.example')
+    await user.click(screen.getByRole('button', { name: /Request appointment/ }))
+    await waitFor(() => expect(onBooked).toHaveBeenCalled())
+    const request = fetcher.mock.calls.find(([path]) => String(path).endsWith('/bookings'))!
+    expect(JSON.parse(request[1]!.body as string)).toEqual(expect.objectContaining({ email: 'fictional@feedback.example', followUpConsent: true }))
   })
   it('offers retry when availability fails', async () => {
     mockServer('error'); mount(); const user = userEvent.setup()

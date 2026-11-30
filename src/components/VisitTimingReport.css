@@ -1,0 +1,126 @@
+.visit-timing-report {
+  container-type: inline-size;
+  margin-bottom: 28px;
+}
+
+.visit-timing-report > .error-state {
+  margin: 0 23px 20px;
+}
+
+.visit-timing-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  border-block: 1px solid var(--line);
+}
+
+.visit-timing-summary div {
+  padding: 16px 23px;
+}
+
+.visit-timing-summary div + div {
+  border-inline-start: 1px solid var(--line);
+}
+
+.visit-timing-summary dt,
+.visit-timing-breakdown h3,
+.visit-timing-empty h3 {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.visit-timing-summary dd {
+  display: grid;
+  gap: 4px;
+  margin: 2px 0 0;
+}
+
+.visit-timing-summary strong {
+  font: 600 26px/1.35 Manrope, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.visit-timing-summary span,
+.visit-timing-sample {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.visit-timing-sample {
+  margin: 10px 23px 0;
+}
+
+.visit-timing-breakdown {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding: 20px 23px 12px;
+}
+
+.visit-timing-breakdown .field {
+  gap: 4px;
+  margin: 0;
+}
+
+.visit-timing-breakdown select {
+  min-height: 44px;
+}
+
+.visit-timing-report table :is(th, td) {
+  text-align: end;
+  padding: 9px 23px;
+  font-size: 13px;
+  white-space: normal;
+}
+
+.visit-timing-report table th:first-child {
+  text-align: start;
+}
+
+.visit-timing-report tbody th {
+  background: transparent;
+  font-weight: 600;
+}
+
+.visit-timing-report tbody tr:first-child > th {
+  border-top: 0;
+}
+
+.visit-timing-report tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+
+.visit-timing-empty,
+.visit-timing-no-band {
+  padding: 12px 23px 18px;
+  border-top: 1px solid var(--line);
+}
+
+@container (max-width: 440px) {
+  .visit-timing-summary div,
+  .visit-timing-breakdown,
+  .visit-timing-empty,
+  .visit-timing-no-band {
+    padding-inline: 14px;
+  }
+
+  .visit-timing-sample,
+  .visit-timing-report > .error-state {
+    margin-inline: 14px;
+  }
+
+  .visit-timing-report table :is(th, td) {
+    padding-inline: 7px;
+    font-size: 12px;
+  }
+
+  .visit-timing-report table th:first-child {
+    padding-inline-start: 14px;
+  }
+
+  .visit-timing-report table :is(th, td):last-child {
+    padding-inline-end: 14px;
+  }
+}

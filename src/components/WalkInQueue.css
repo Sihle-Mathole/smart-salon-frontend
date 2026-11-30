@@ -1,0 +1,40 @@
+.walk-in-queue {
+  margin-top: 16px;
+}
+
+.walk-in-queue .panel-heading {
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+
+.walk-in-queue-details,
+.walk-in-queue-confirmation {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.walk-in-queue .walk-in-queue-match {
+  color: var(--green-dark);
+  font-weight: 650;
+}
+
+.walk-in-queue-notice {
+  margin: 0;
+  padding: 10px 23px;
+  color: var(--green-dark);
+}
+
+.walk-in-queue-confirmation > div > p {
+  margin: 4px 0 12px;
+  color: var(--muted);
+}
+
+.walk-in-queue-confirmation .button {
+  min-height: 44px;
+}
+
+@media (max-width: 600px) {
+  .walk-in-queue-notice {
+    padding-inline: 18px;
+  }
+}

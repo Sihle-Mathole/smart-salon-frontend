@@ -1,0 +1,163 @@
+.staff-card-actions:has(.one-off-shift-trigger) {
+  flex-wrap: wrap;
+}
+
+.one-off-shift-trigger {
+  min-height: 44px;
+}
+
+.dialog-content.shift-adjustment-dialog {
+  --shift-adjustment-surface: #fbfcf9;
+  width: min(610px, calc(100vw - 22px));
+  background: var(--shift-adjustment-surface);
+}
+
+.shift-adjustment-dialog .dialog-body {
+  scroll-padding-block-end: 68px;
+}
+
+.shift-adjustment-dialog .dialog-body:has(.shift-adjustment-actions) {
+  padding-block-end: 0;
+}
+
+.shift-adjustment-editor,
+.shift-adjustment-fields {
+  display: grid;
+  gap: 15px;
+  min-inline-size: 0;
+}
+
+.shift-adjustment-fields,
+.shift-adjustment-break {
+  margin: 0;
+  padding: 0;
+  min-inline-size: 0;
+  border: 0;
+}
+
+.shift-adjustment-times,
+.shift-adjustment-context {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+}
+
+.shift-adjustment-editor .field {
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.shift-adjustment-editor :is(input, select, .button) {
+  min-height: 44px;
+}
+
+.shift-adjustment-editor input {
+  width: 100%;
+  min-inline-size: 0;
+}
+
+.shift-adjustment-context {
+  margin: 0;
+  padding-block: 10px;
+  border-block: 1px solid var(--line);
+}
+
+.shift-adjustment-context dt,
+.shift-adjustment-context small,
+.shift-adjustment-conflicts small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.shift-adjustment-context dd {
+  margin: 1px 0 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.shift-adjustment-context small,
+.shift-adjustment-conflicts small {
+  display: block;
+  font-weight: 400;
+}
+
+.shift-adjustment-break legend,
+.shift-adjustment-upcoming h3 {
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.shift-adjustment-conflicts ul,
+.shift-adjustment-upcoming ul {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shift-adjustment-feedback {
+  display: grid;
+  gap: 10px;
+  scroll-margin-block-start: 12px;
+}
+
+.shift-adjustment-conflicts li,
+.shift-adjustment-upcoming li {
+  border-top: 1px solid var(--line);
+}
+
+.shift-adjustment-conflicts a,
+.shift-adjustment-upcoming .button {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 4px;
+}
+
+.shift-adjustment-conflicts a {
+  flex-direction: column;
+  gap: 2px;
+  min-height: 44px;
+  color: var(--green-dark);
+  overflow-wrap: anywhere;
+}
+
+.shift-adjustment-conflicts a:hover strong {
+  text-decoration: underline;
+}
+
+.shift-adjustment-upcoming .button {
+  justify-content: space-between;
+  text-align: start;
+  white-space: normal;
+}
+
+.shift-adjustment-upcoming .button span:last-child {
+  flex: none;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.shift-adjustment-upcoming [aria-pressed=true] {
+  background: var(--ground);
+}
+
+.shift-adjustment-actions {
+  position: sticky;
+  bottom: 0;
+  gap: 8px;
+  padding-block: 8px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--shift-adjustment-surface);
+}
+
+@media (max-width: 360px) {
+  .shift-adjustment-times {
+    gap: 10px;
+  }
+
+  .shift-adjustment-times input,
+  .shift-adjustment-actions .button {
+    padding-inline: 9px;
+  }
+}

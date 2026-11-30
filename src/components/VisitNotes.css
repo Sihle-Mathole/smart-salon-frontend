@@ -1,0 +1,105 @@
+.visit-notes {
+  min-width: 0;
+}
+
+.visit-notes .visit-notes-toggle {
+  min-height: 44px;
+  color: var(--green);
+}
+
+.visit-notes-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.visit-note-editor {
+  padding: 12px 0 16px;
+  margin-bottom: 8px;
+  border-block: 1px solid var(--line);
+}
+
+.visit-note-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.visit-note-actions .button {
+  min-height: 44px;
+}
+
+.visit-note-actions .success-message {
+  margin: 0;
+}
+
+.visit-note-conflict {
+  margin-block: 4px 14px;
+}
+
+.visit-note-conflict > :first-child {
+  margin-bottom: 8px;
+}
+
+.visit-note-conflict h3 {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.visit-note-latest {
+  max-height: 128px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+
+.visit-note-latest .visit-note-text {
+  margin-top: 0;
+}
+
+.visit-note-previous li {
+  margin-bottom: 10px;
+}
+
+.visit-note-previous {
+  margin-block: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.visit-note-previous summary {
+  min-height: 44px;
+  padding-block: 12px;
+  color: var(--green);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.visit-note-previous ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.visit-note-previous li {
+  padding-block: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.visit-note-previous small {
+  display: block;
+  color: var(--muted);
+}
+
+.visit-note-text {
+  margin-top: 6px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.visit-notes :focus-visible,
+.visit-notes .field textarea:focus-visible {
+  outline-color: var(--green);
+}

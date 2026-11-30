@@ -1,0 +1,89 @@
+.booking-client-picker,
+.booking-client-lookup {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.booking-client-identity {
+  display: grid;
+  gap: 2px;
+  padding-block: 8px;
+  border-block: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.booking-client-identity span,
+.booking-client-results small {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.booking-client-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.booking-client-picker :is(button, input) {
+  min-height: 44px;
+}
+
+.booking-client-picker :focus-visible {
+  outline-color: var(--green);
+}
+
+.booking-client-search-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 8px;
+}
+
+.booking-client-search-controls .field {
+  margin: 0;
+  min-width: 0;
+}
+
+.booking-client-search-controls input {
+  min-width: 0;
+  width: 100%;
+}
+
+.booking-client-lookup .form-hint,
+.booking-client-results {
+  margin: 0;
+}
+
+.booking-client-results {
+  list-style: none;
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.booking-client-results button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 4px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  color: var(--green-dark);
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+.booking-client-results button:hover {
+  background: var(--ground);
+}
+
+.booking-client-results small {
+  display: block;
+}
+
+.booking-client-results svg {
+  flex: none;
+}

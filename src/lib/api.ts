@@ -8,11 +8,13 @@ export const authStore = {
   subscribe: (fn: () => void) => { listeners.add(fn); return () => { listeners.delete(fn) } },
   set: (session: Session | null) => { current = session; listeners.forEach(fn => fn()) },
 }
-export class ApiError extends Error { constructor(public status: number, message: string) { super(message) } }
+export class ApiError extends Error {
+  constructor(public status: number, message: string, public details?: Record<string, unknown>) { super(message) }
+}
 async function decode<T>(response: Response): Promise<T> {
   if (!response.ok) {
     const error = await response.json().catch(() => ({}))
-    throw new ApiError(response.status, error.title ?? 'Unable to connect. Please try again.')
+    throw new ApiError(response.status, error?.title ?? 'Unable to connect. Please try again.', error)
   }
   return response.status === 204 ? undefined as T : response.json() as Promise<T>
 }

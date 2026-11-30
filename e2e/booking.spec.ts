@@ -21,11 +21,20 @@ test('a public request persists in the owner diary and can be confirmed, resched
   await page.getByRole('button', { name: 'Your details', exact: true }).click()
   await page.getByLabel('Full name', { exact: true }).fill(name)
   await page.getByLabel('Mobile number', { exact: true }).fill('0820000988')
-  await page.getByRole('checkbox').check()
+  await page.getByRole('checkbox', { name: /I agree that/ }).check()
   await page.getByRole('button', { name: 'Request appointment' }).click()
   await expect(page.getByRole('heading', { name: 'A little you-time, on the horizon.' })).toBeVisible()
   await expect(page.getByText("Awaiting the salon's confirmation.")).toBeVisible()
   const reference = (await page.locator('.confirmation-reference strong').textContent())!
+  await expect(page.getByText('Automated messages are not enabled.', { exact: false })).toHaveCount(0)
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 1000 })
+    await page.evaluate(() => document.fonts.ready)
+    await page.evaluate(() => window.scrollTo(0, 0))
+    await page.screenshot({ path: `.impeccable/review/booking-confirmation-${width === 1440 ? 'desktop' : 'mobile'}.png`, fullPage: true, animations: 'disabled' })
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  }
+  await page.setViewportSize({ width: 1280, height: 720 })
   const rows = await (await request.get(`http://localhost:5080/api/salon/appointments?from=${date}&to=${date}`, { headers: { Authorization: `Bearer ${session.accessToken}` } })).json()
   const appointment = rows.find((a: { reference: string }) => a.reference === reference)
   expect(appointment.serviceId).toBe(service.id)

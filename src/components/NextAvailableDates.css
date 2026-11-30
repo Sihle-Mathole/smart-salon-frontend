@@ -1,0 +1,71 @@
+.public-unavailable-times {
+  border-top: 1px solid var(--line);
+  padding-block: 16px;
+}
+
+.public-unavailable-times h4 {
+  margin: 0;
+  font-family: Manrope, sans-serif;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.next-available-dates {
+  margin-top: 16px;
+}
+
+.next-available-dates .form-hint,
+.public-unavailable-times > .form-hint {
+  margin-top: 4px;
+  font-size: 13px;
+}
+
+.next-available-dates ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.next-available-dates li {
+  border-bottom: 1px solid var(--line);
+}
+
+.next-available-dates li:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.next-available-dates li button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 46px;
+  padding: 9px 10px;
+  color: var(--green);
+  background: transparent;
+  text-align: left;
+  font-weight: 600;
+}
+
+.next-available-dates li button:hover {
+  background: #edf2e5;
+}
+
+.next-available-dates :focus-visible,
+.available-times-heading:focus-visible {
+  outline-color: var(--green);
+}
+
+.next-available-dates li svg {
+  flex: none;
+}
+
+.next-available-dates .loading {
+  min-height: 0;
+  padding: 16px 0;
+}
+
+.public-unavailable-times > .button {
+  margin-top: 14px;
+}
