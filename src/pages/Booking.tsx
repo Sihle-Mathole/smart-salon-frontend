@@ -121,6 +121,8 @@ export function BookingWizard({ salonSlug, initialServiceId = '', initialOpening
   if (salon.isPending) return <Loading/>
   if (salon.error) return <ErrorState error={salon.error} retry={initialOpening ? () => void salon.refetch() : undefined}/>
   const service = salon.data.services.find(s => s.id === serviceId)
+  // The salon confirms client bookings automatically; front-desk bookings keep their own flow.
+  const instantConfirm = !frontDesk && !!salon.data.autoConfirm
   const datedHours = salon.data.hoursAdjustments?.find(change => change.date === date)
   const salonClosed = datedHours?.open === null
   const uniqueSlots = [...new Map((slots.data ?? []).map(s => [s.start, s])).values()]
@@ -242,13 +244,14 @@ export function BookingWizard({ salonSlug, initialServiceId = '', initialOpening
           </span>
         </label>
         <div className="notice"><ShieldCheck size={18}/><span>{repeat ? 'Each visit is confirmed separately and can be changed from the diary.'
+          : instantConfirm ? 'Your appointment is confirmed as soon as you book, while the time is still free. Payment is arranged with the salon. Use your booking email link for eligible changes, or call the salon.'
           : 'Your request is confirmed manually by the salon. Payment is arranged with the salon. Use your booking email link for eligible changes, or call the salon.'}</span></div>
         {(repeat ? recurring.error : mutation.error) && <ErrorState error={repeat ? recurring.error : mutation.error}/>}
         <div className="booking-actions">
           <Button type="button" variant="ghost" disabled={mutation.isPending || recurring.isPending}
             onClick={() => { setStep(detailsStep - 1); mutation.reset(); recurring.reset() }}><ArrowLeft size={16}/>Back</Button>
           <FormActions pending={mutation.isPending || recurring.isPending}
-            label={repeat ? `Confirm ${visitCount} visits` : 'Request appointment'}/>
+            label={repeat ? `Confirm ${visitCount} visits` : instantConfirm ? 'Book appointment' : 'Request appointment'}/>
         </div>
       </>}
     </form></>}
@@ -262,7 +265,9 @@ export function BookingConfirmation() {
   return <div className="public-page"><PublicHeader/><main className="confirmation-page">
     <span className="confirmation-check"><Check size={32}/></span>
     <h1>A little you-time,<br/>on the horizon.</h1>
-    <p>Your appointment request is with {confirmation.salonName}.<br/><strong>Awaiting the salon's confirmation.</strong></p>
+    {confirmation.status === 'Confirmed'
+      ? <p>Your appointment with {confirmation.salonName} is booked.<br/><strong>Confirmed. We look forward to seeing you.</strong></p>
+      : <p>Your appointment request is with {confirmation.salonName}.<br/><strong>Awaiting the salon's confirmation.</strong></p>}
     <div className="confirmation-details">
       <div className="confirmation-reference"><span>Booking reference</span><strong>{confirmation.reference}</strong></div>
       <h2>{confirmation.serviceName}</h2>

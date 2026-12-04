@@ -12,6 +12,8 @@ import { ClientChangeSettings } from './ClientChangeSettings'
 import { StaffSchedules } from './StaffSchedules'
 import { OwnerSummaries } from './OwnerSummaries'
 import { FollowUps } from './FollowUps'
+import { AutoConfirmSettings } from './AutoConfirmSettings'
+import { OutcomeReminders } from './OutcomeReminders'
 import { SalonHoursAdjustments } from '../components/SalonHoursAdjustments'
 
 type Member = { id: string; fullName: string; email: string; role: string; active: boolean }
@@ -31,7 +33,7 @@ function PendingInvitations() {
 }
 export default function Settings() {
   const query = useQuery({ queryKey: ['settings'], queryFn: () => api<SettingsData>('/api/salon/settings') })
-  return <><PageHeading title="A space that feels like yours." description="The details behind your salon, your booking page and your working week."/><nav className="settings-jump-links" aria-label="Settings sections"><a href="#salon-details">Salon &amp; hours</a><a href="#notification-title">Appointment emails</a><a href="#client-changes-title">Client changes</a><a href="#staff-schedules-title">Staff schedules</a><a href="#owner-summary-title">Owner summary</a><a href="#follow-up-title">Follow-ups</a><a href="#team-accounts">Accounts</a><a href="#pending-invitations">Invitations</a></nav>{query.isPending ? <Loading/> : query.error ? <ErrorState error={query.error} retry={() => void query.refetch()}/> : <SettingsForm initial={query.data}/>}<Notifications/><ClientChangeSettings/><StaffSchedules/><OwnerSummaries/><FollowUps/><TeamAccounts/><PendingInvitations/></>
+  return <><PageHeading title="A space that feels like yours." description="The details behind your salon, your booking page and your working week."/><nav className="settings-jump-links" aria-label="Settings sections"><a href="#salon-details">Salon &amp; hours</a><a href="#notification-title">Appointment emails</a><a href="#auto-confirm-title">Booking confirmation</a><a href="#client-changes-title">Client changes</a><a href="#staff-schedules-title">Staff schedules</a><a href="#owner-summary-title">Owner summary</a><a href="#outcome-reminder-title">Outcome reminders</a><a href="#follow-up-title">Follow-ups</a><a href="#team-accounts">Accounts</a><a href="#pending-invitations">Invitations</a></nav>{query.isPending ? <Loading/> : query.error ? <ErrorState error={query.error} retry={() => void query.refetch()}/> : <SettingsForm initial={query.data}/>}<Notifications/><AutoConfirmSettings/><ClientChangeSettings/><StaffSchedules/><OwnerSummaries/><OutcomeReminders/><FollowUps/><TeamAccounts/><PendingInvitations/></>
 }
 function SettingsForm({ initial }: { initial: SettingsData }) {
   const cache = useQueryClient(), [values, setValues] = useState(initial), [validation, setValidation] = useState('')

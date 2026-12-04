@@ -6,7 +6,7 @@ export interface Hours { day: number; start: string; end: string; breakStart: st
 export interface Staff { id: string; name: string; title: string; color: string; active: boolean; membershipId: string | null; serviceIds: string[]; workingHours: Hours[] }
 export interface BusinessHours { day: number; open: string; close: string }
 export interface DatedSalonHours { date: string; open: string | null; close: string | null }
-export interface Salon { name: string; slug: string; description: string; address: string; phone: string; email: string; logoUrl: string | null; timeZone: string; services: Service[]; staff: Staff[]; hours: BusinessHours[]; hoursAdjustments?: DatedSalonHours[]; waitlistEnabled?: boolean }
+export interface Salon { name: string; slug: string; description: string; address: string; phone: string; email: string; logoUrl: string | null; timeZone: string; services: Service[]; staff: Staff[]; hours: BusinessHours[]; hoursAdjustments?: DatedSalonHours[]; waitlistEnabled?: boolean; autoConfirm?: boolean }
 export interface Slot { start: string; staffId: string; staffName: string }
 export interface Confirmation { reference: string; salonName: string; address: string; phone: string; serviceName: string; staffName: string; start: string; end: string; price: number; status: string; preparationInstructions?: string | null }
 export interface Appointment { id: string; reference: string; customerName: string; mobile: string | null; serviceName: string; serviceId: string; staffId: string; staffName: string; staffColor: string; start: string; end: string; price: number | null; status: Status; hasSeries?: boolean; checkedInAt?: string | null; serviceStartedAt?: string | null }

@@ -8,13 +8,13 @@ import type { Salon } from '../lib/types'
 
 const salon: Salon = { name: 'Test Salon', slug: 'test', description: '', address: 'Rosebank', phone: '+27820000000', email: 'fake@example.test', logoUrl: null, timeZone: 'Africa/Johannesburg', hours: [], services: [{ id: 'service-1', name: 'Wash & style', categoryId: 'cat-1', category: 'Hair', durationMinutes: 60, price: 250, description: '', active: true, imageUrl: null }], staff: [{ id: 'staff-1', name: 'Test Stylist', title: 'Stylist', color: '#245849', active: true, membershipId: null, serviceIds: ['service-1'], workingHours: [] }] }
 const start = shiftDate(today(), 1) + 'T07:00:00Z'
-function mockServer(mode: 'success' | 'conflict' | 'empty' | 'error' = 'success') {
+function mockServer(mode: 'success' | 'conflict' | 'empty' | 'error' = 'success', salonData: Salon = salon) {
   const fetcher = vi.fn(async (url: string | URL | Request, options?: RequestInit) => {
     const path = String(url)
     if (path.includes('/next-available-dates?')) return new Response(JSON.stringify({ through: shiftDate(today(), 7), dates: [] }))
     if (path.endsWith('/bookings') && options?.method === 'POST') return new Response(JSON.stringify(mode === 'conflict' ? { title: 'That time is no longer available. Please choose another slot.' } : { reference: 'SS-TEST123', salonName: 'Test Salon', staffName: 'Test Stylist', serviceName: 'Wash & style', start, price: 250 }), { status: mode === 'conflict' ? 409 : 200 })
     if (path.includes('/availability')) return new Response(JSON.stringify(mode === 'error' ? { title: 'Unable to load availability.' } : mode === 'empty' ? [] : [{ start, staffId: 'staff-1', staffName: 'Test Stylist' }]), { status: mode === 'error' ? 503 : 200 })
-    return new Response(JSON.stringify(salon), { status: 200 })
+    return new Response(JSON.stringify(salonData), { status: 200 })
   })
   vi.stubGlobal('fetch', fetcher)
   return fetcher
@@ -35,6 +35,21 @@ async function chooseTime() {
 }
 afterEach(() => { vi.unstubAllGlobals() })
 describe('public appointment booking', () => {
+  it('tells clients their booking is confirmed straight away when the salon auto-confirms', async () => {
+    mockServer('success', { ...salon, autoConfirm: true }); const onBooked = mount(), user = await chooseTime()
+    expect(screen.getByText(/confirmed as soon as you book/)).toBeVisible()
+    expect(screen.queryByText(/confirmed manually by the salon/)).toBeNull()
+    await user.type(screen.getByLabelText('Full name'), 'Fictional Client')
+    await user.type(screen.getByLabelText('Mobile number'), '0821234567')
+    await user.click(screen.getByRole('checkbox', { name: /I agree that/ }))
+    await user.click(screen.getByRole('button', { name: /Book appointment/ }))
+    await waitFor(() => expect(onBooked).toHaveBeenCalled())
+  })
+  it('keeps the manual-confirmation wording by default', async () => {
+    mockServer(); mount(); await chooseTime()
+    expect(screen.getByText(/confirmed manually by the salon/)).toBeVisible()
+    expect(screen.getByRole('button', { name: /Request appointment/ })).toBeVisible()
+  })
   it('books a selected service and time with contact consent', async () => {
     const fetcher = mockServer(), onBooked = mount(), user = await chooseTime()
     await user.type(screen.getByLabelText('Full name'), 'Fictional Client')
