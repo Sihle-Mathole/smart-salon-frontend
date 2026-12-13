@@ -1,0 +1,29 @@
+.expense-month-bar { display: flex; align-items: flex-end; gap: 10px; margin: 0 0 22px; flex-wrap: wrap; }
+.expense-month-bar .field { margin: 0; min-width: 180px; }
+.expense-panel { padding: 24px 26px; margin-bottom: 20px; }
+.expense-panel > h2, .expense-panel-heading h2 { font-size: 19px; margin: 0 0 6px; }
+.expense-panel > p { color: var(--muted); font-size: 12px; margin: 0 0 16px; max-width: 70ch; }
+.expense-panel-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 6px; }
+.expense-profit dd { color: #2d7049; }
+.expense-loss dd { color: #a1452f; }
+.expense-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 14px; }
+.expense-table th, .expense-table td { padding: 9px 0; border-top: 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; background: transparent; color: inherit; font-size: 13px; white-space: normal; }
+.expense-table td { text-align: right; font-variant-numeric: tabular-nums; }
+.expense-table .expense-group th { padding-top: 18px; font-weight: 600; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.expense-tag { margin-left: 8px; padding: 2px 7px; border-radius: 999px; background: #edf3ea; color: #2d7049; font-size: 10px; vertical-align: middle; }
+.expense-warning { background: #fbf4e6; border: 1px solid #efdcb4; border-radius: 8px; padding: 10px 12px; font-size: 12px; margin: 10px 0 0; }
+.expense-error { border: 1px solid #f0c9be; background: #fdf3f0; border-radius: 8px; padding: 12px 14px; margin-bottom: 16px; font-size: 12px; }
+.expense-error p { margin: 4px 0 0; }
+.expense-due { list-style: none; margin: 0; padding: 0; }
+.expense-due li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.expense-due li small, .expense-entries small { display: block; color: var(--muted); font-size: 11px; margin-top: 3px; }
+.expense-due li > span { font-variant-numeric: tabular-nums; font-weight: 600; }
+.expense-inline-form { margin-top: 18px; padding-top: 18px; border-top: 1px dashed var(--line); }
+.expense-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.expense-reverse { margin-top: 10px; min-width: 220px; }
+.expense-muted { opacity: .62; }
+@media (max-width: 760px) {
+  .expense-panel { padding: 20px 18px; }
+  .expense-due li { grid-template-columns: minmax(0, 1fr) auto; }
+  .expense-due li > .button { grid-column: 1 / -1; justify-self: start; }
+}

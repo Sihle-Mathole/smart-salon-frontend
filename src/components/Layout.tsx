@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { ArrowUpRight, CalendarDays, CalendarOff, ChartNoAxesCombined, ChevronDown, ChevronRight, ClipboardList, ExternalLink, LayoutDashboard, ListOrdered, LogOut, Menu, Package, Percent, Receipt, Scissors, Settings, Users, UsersRound, Wallet, X } from 'lucide-react'
+import { ArrowUpRight, Banknote, CalendarDays, CalendarOff, ChartNoAxesCombined, ChevronDown, ChevronRight, ClipboardList, ExternalLink, LayoutDashboard, ListOrdered, LogOut, Menu, Package, Percent, Receipt, Scissors, Settings, Users, UsersRound, Wallet, X } from 'lucide-react'
 import { useAuth, signOut } from '../lib/auth'
 import { initials } from '../lib/format'
 import { Button, cn } from './ui'
@@ -25,6 +25,7 @@ const nav = [
   { to: '/app/commissions', label: 'Commissions', icon: Percent, owner: true },
   { to: '/app/commissions', label: 'My earnings', icon: Percent, stylist: true },
   { to: '/app/time-off', label: 'My time off', icon: CalendarOff, stylist: true },
+  { to: '/app/expenses', label: 'Expenses', icon: Banknote, owner: true },
   { to: '/app/reports', label: 'Reports', icon: ChartNoAxesCombined, owner: true },
 ]
 export function Brand({ light = false }: { light?: boolean }) { return <Link to="/" className={cn('brand', light && 'brand-light')} aria-label="Smart Salon home"><span className="brand-symbol"><Scissors size={23} strokeWidth={1.7}/></span><span>smart<span className="brand-weight">salon</span><span className="brand-period">.</span></span></Link> }
